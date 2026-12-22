@@ -298,7 +298,7 @@ if __name__ == '__main__':
     mem = int(mem_s, 0) if mem_s else None
     if (phys_s or mem_s) and not highmem:
         print('warning: --phys/--mem only apply with --highmem', file=sys.stderr)
-    root = build(qemu=qemu, highmem=highmem, device=device, phys=phys, mem=mem)
+    root = build(qemu=qemu, highmem=highmem, device=device, phys=phys, mem=mem, novatek_fw=novatek_fw)
     blob = adt.serialize(root)
     open(out, 'wb').write(blob)
     if dump:
